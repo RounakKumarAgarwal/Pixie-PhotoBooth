@@ -14,9 +14,23 @@ app.use(express.json());
 // Determine static path (Vercel vs local)
 const staticPath = process.env.VERCEL ? process.cwd() : path.join(__dirname, ".");
 
-// IMPORTANT: Serve static files FIRST - this handles CSS, JS, images, etc.
-// This middleware will match and serve all static files before any other routes
-app.use(express.static(staticPath));
+// IMPORTANT: Serve static files with proper MIME types
+app.use(express.static(staticPath, {
+  setHeaders: (res, filePath, stat) => {
+    // Set proper MIME types for static files
+    if (filePath.endsWith('.css')) {
+      res.set('Content-Type', 'text/css; charset=utf-8');
+    } else if (filePath.endsWith('.png')) {
+      res.set('Content-Type', 'image/png');
+    } else if (filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) {
+      res.set('Content-Type', 'image/jpeg');
+    } else if (filePath.endsWith('.gif')) {
+      res.set('Content-Type', 'image/gif');
+    } else if (filePath.endsWith('.svg')) {
+      res.set('Content-Type', 'image/svg+xml');
+    }
+  }
+}));
 
 // Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
@@ -57,11 +71,11 @@ app.post("/add-review", async (req, res) => {
 });
 
 // Debug endpoint
-app.get("/debug/check-files", (req, res) => {
+app.get("/api/debug", (req, res) => {
   try {
     const files = fs.readdirSync(staticPath)
       .filter(f => !f.startsWith('.'))
-      .slice(0, 20);
+      .slice(0, 30);
     res.json({ 
       staticPath,
       environment: process.env.VERCEL ? "vercel" : "local",
@@ -75,13 +89,27 @@ app.get("/debug/check-files", (req, res) => {
 });
 
 // ============== CATCH-ALL: SPA routing (MUST come LAST) ==============
+// Only serve index.html for actual page requests, not for files
 
 app.get("*", (req, res) => {
+  // Check if requesting a file with an extension
+  const ext = path.extname(req.path);
+  if (ext) {
+    // It's a file request, check if it exists
+    const filePath = path.join(staticPath, req.path);
+    if (fs.existsSync(filePath)) {
+      return res.sendFile(filePath);
+    } else {
+      return res.status(404).json({ error: "File not found" });
+    }
+  }
+  
+  // It's a page route, serve index.html for SPA
   const indexPath = path.join(staticPath, "index.html");
   if (fs.existsSync(indexPath)) {
     res.sendFile(indexPath);
   } else {
-    res.status(404).json({ error: "Not found" });
+    res.status(404).json({ error: "Page not found" });
   }
 });
 
