@@ -6,8 +6,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect("mongodb://127.0.0.1:27017/pixieDB")
-.then(() => console.log("MongoDB Connected"));
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log("MongoDB Atlas Connected"))
+.catch(err => console.log(err));
+
+// mongoose.connect("mongodb+srv://pixieUser:Pixie1032026@cluster0.3ccret1.mongodb.net/pixieDB?retryWrites=true&w=majority")
+// .then(() => console.log("MongoDB Atlas Connected"))
+// .catch(err => console.log(err));
+// mongoose.connect("mongodb://127.0.0.1:27017/pixieDB")
+// .then(() => console.log("MongoDB Connected"));
 
 const reviewSchema = new mongoose.Schema({
     review: String,
