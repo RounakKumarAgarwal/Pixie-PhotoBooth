@@ -20,6 +20,16 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Atlas Connected"))
   .catch(err => console.log(err));
 
+// Debug route to verify static files
+app.get("/debug/check-files", (req, res) => {
+  const files = fs.readdirSync(staticPath).slice(0, 20);
+  res.json({ 
+    staticPath,
+    environment: process.env.VERCEL ? "vercel" : "local",
+    files 
+  });
+});
+
 const reviewSchema = new mongoose.Schema({
   review: String,
   date: { type: Date, default: Date.now }
