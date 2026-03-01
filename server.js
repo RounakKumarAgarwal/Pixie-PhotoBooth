@@ -5,24 +5,16 @@ const cors = require("cors");
 const path = require("path");
 
 const app = express();
+
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Serve static files from current directory (works with Vercel)
-const staticDir = process.cwd();
-app.use(express.static(staticDir, {
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.css')) {
-      res.setHeader('Content-Type', 'text/css; charset=utf-8');
-    }
-  }
-}));
+// Serve static files - use process.cwd() for Vercel compatibility
+const staticPath = process.env.VERCEL ? process.cwd() : path.join(__dirname, ".");
+app.use(express.static(staticPath));
 
-// Serve index.html for root and any unmatched routes (SPA fallback)
-app.get("/", (req, res) => {
-  res.sendFile(path.join(staticDir, "index.html"));
-});
-
+// Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Atlas Connected"))
   .catch(err => console.log(err));
@@ -34,6 +26,7 @@ const reviewSchema = new mongoose.Schema({
 
 const Review = mongoose.model("Review", reviewSchema);
 
+// API Routes
 app.get("/reviews", async (req, res) => {
   try {
     if (mongoose.connection.readyState !== 1) {
@@ -56,6 +49,11 @@ app.post("/add-review", async (req, res) => {
     console.log(err);
     res.status(500).json({ error: "Failed to add review" });
   }
+});
+
+// Serve index.html for all other routes (SPA fallback)
+app.get("*", (req, res) => {
+  res.sendFile(path.join(staticPath, "index.html"));
 });
 
 const PORT = process.env.PORT || 5000;
