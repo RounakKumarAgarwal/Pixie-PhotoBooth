@@ -19,10 +19,6 @@ const reviewSchema = new mongoose.Schema({
 
 const Review = mongoose.model("Review", reviewSchema);
 
-app.get("/", (req, res) => {
-  res.send("Backend is live 🚀");
-});
-
 app.get("/reviews", async (req, res) => {
   try {
     if (mongoose.connection.readyState !== 1) {
