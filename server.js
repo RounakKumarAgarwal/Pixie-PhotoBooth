@@ -22,12 +22,46 @@ mongoose.connect(process.env.MONGO_URI)
 
 // Debug route to verify static files
 app.get("/debug/check-files", (req, res) => {
-  const files = fs.readdirSync(staticPath).slice(0, 20);
-  res.json({ 
-    staticPath,
-    environment: process.env.VERCEL ? "vercel" : "local",
-    files 
-  });
+  try {
+    const files = fs.readdirSync(staticPath).slice(0, 20);
+    res.json({ 
+      staticPath,
+      environment: process.env.VERCEL ? "vercel" : "local",
+      files,
+      cssExists: fs.existsSync(path.join(staticPath, "style.css"))
+    });
+  } catch (e) {
+    res.json({ error: e.message, staticPath });
+  }
+});
+
+// Explicitly serve CSS file
+app.get("/style.css", (req, res) => {
+  const cssPath = path.join(staticPath, "style.css");
+  try {
+    if (fs.existsSync(cssPath)) {
+      res.type("text/css");
+      res.sendFile(cssPath);
+    } else {
+      res.status(404).send("CSS file not found");
+    }
+  } catch (e) {
+    res.status(500).send(e.message);
+  }
+});
+
+// Explicitly serve images
+app.get(/\.(png|jpg|jpeg|gif|svg)$/, (req, res, next) => {
+  const filePath = path.join(staticPath, req.path);
+  try {
+    if (fs.existsSync(filePath)) {
+      res.sendFile(filePath);
+    } else {
+      next();
+    }
+  } catch (e) {
+    next();
+  }
 });
 
 const reviewSchema = new mongoose.Schema({
