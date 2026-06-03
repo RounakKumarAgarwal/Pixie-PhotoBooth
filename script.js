@@ -50,44 +50,6 @@ document.getElementById('bookingForm').addEventListener('submit', async function
     setTimeout(() => { statusEl.textContent = ''; }, 6000);
 });
 
-// Reviews — load from server
-async function loadReviews() {
-    try {
-        const res = await fetch('/reviews');
-        const data = await res.json();
-        const container = document.getElementById('reviewsContainer');
-        if (!Array.isArray(data) || data.length === 0) {
-            container.innerHTML = '<p class="no-reviews-msg">No reviews yet. Be the first to leave one!</p>';
-            return;
-        }
-        container.innerHTML = data.map(r => `
-            <div class="review-item">
-                <p>${r.review}</p>
-                <small>${new Date(r.date).toLocaleDateString('en-IN', { year:'numeric', month:'long', day:'numeric' })}</small>
-            </div>
-        `).join('');
-    } catch (e) {
-        console.error('Could not load reviews:', e);
-    }
-}
-
-// Reviews — submit
-document.getElementById('reviewForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const text = document.getElementById('reviewText').value.trim();
-    if (!text) return;
-    try {
-        await fetch('/add-review', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ review: text })
-        });
-        document.getElementById('reviewText').value = '';
-        loadReviews();
-    } catch (err) {
-        console.error('Submit error:', err);
-    }
-});
 
 // Modals
 function openModal(type) {
