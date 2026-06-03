@@ -40,13 +40,25 @@ app.use(express.static(staticPath, {
   }
 }));
 
-// Connect to MongoDB
-if (process.env.MONGO_URI) {
-  console.log(process.env.MONGO_URI);
-  mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("[INFO] MongoDB Atlas Connected"))
-    .catch(err => console.error("[ERROR] MongoDB connection failed:", err));
+// Connect to MongoDB — serverless-safe with connection caching
+let isConnected = false;
+async function connectDB() {
+  if (isConnected) return;
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    isConnected = true;
+    console.log("[INFO] MongoDB Atlas Connected");
+  } catch (err) {
+    console.error("[ERROR] MongoDB connection failed:", err.message);
+  }
 }
+connectDB();
+
+// Ensure connection on every request (required for Vercel serverless)
+app.use(async (req, res, next) => {
+  await connectDB();
+  next();
+});
 
 // ── Schemas ───────────────────────────────────────────────────────
 const reviewSchema = new mongoose.Schema({
