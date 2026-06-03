@@ -1,15 +1,23 @@
-
-// Mobile menu toggle
+// Mobile menu
 function toggleMenu() {
-    document.getElementById('navLinks').classList.toggle('active');
+    const nav = document.getElementById('navLinks');
+    const btn = document.getElementById('hamburger');
+    nav.classList.toggle('active');
+    btn.classList.toggle('open');
 }
 document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
         document.getElementById('navLinks').classList.remove('active');
+        document.getElementById('hamburger').classList.remove('open');
     });
 });
 
-// Smooth scroll for anchor links
+// Navbar shadow on scroll
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -18,69 +26,91 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Scroll animations
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-// Review submission
-let reviews = [];
-function submitReview() {
-    const reviewText = document.getElementById('reviewText').value.trim();
-    if (reviewText) {
-        reviews.push({ text: reviewText, date: new Date().toLocaleDateString() });
-        displayReviews();
-        document.getElementById('reviewText').value = '';
-    } else alert('Please write a review before submitting!');
-}
-function displayReviews() {
-    const container = document.getElementById('reviewsContainer');
-    if (reviews.length === 0) {
-        container.innerHTML = 'No reviews yet. Be the first to leave one!';
-        container.className = 'no-reviews';
-    } else {
-        container.className = '';
-        container.innerHTML = reviews.map(r => `<div class="review-item"><p style="color: var(--text); margin-bottom: 0.5rem;">${r.text}</p><small style="color: var(--text-light);">${r.date}</small></div>`).join('');
-    }
-}
-
-// Modal functions
-function openModal(type) {
-    const modal = document.getElementById(type + 'Modal');
-    if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-}
-function closeModal(event, type) {
-    const modal = document.getElementById(type + 'Modal');
-    if (!modal) return;
-    if (event && event.target !== modal && event.target !== modal.querySelector('.modal-close') && !event.target.closest('.modal-close')) {
-        // only close if clicked on overlay or close button
-        if (!event.target.classList.contains('modal-overlay') && !event.target.closest('.modal-close')) return;
-    }
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-}
-// Close modals with Escape key
-document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-        ['privacyModal', 'refundModal', 'termsModal'].forEach(id => {
-            const modal = document.getElementById(id);
-            if (modal && modal.classList.contains('active')) {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+// Booking form
+document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const statusEl = document.getElementById('bookingStatus');
+    const btn = this.querySelector('.booking-btn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+        const res = await fetch('/add-booking', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(new FormData(this)))
         });
+        statusEl.textContent = '✅ Thank you! We\'ll get back to you within 24 hours.';
+        this.reset();
+    } catch {
+        statusEl.textContent = '❌ Something went wrong. Please reach us on WhatsApp.';
+    } finally {
+        btn.textContent = 'Send Enquiry ✨';
+        btn.disabled = false;
+    }
+    setTimeout(() => { statusEl.textContent = ''; }, 6000);
+});
+
+// Reviews — load from server
+async function loadReviews() {
+    try {
+        const res = await fetch('/reviews');
+        const data = await res.json();
+        const container = document.getElementById('reviewsContainer');
+        if (!Array.isArray(data) || data.length === 0) {
+            container.innerHTML = '<p class="no-reviews-msg">No reviews yet. Be the first to leave one!</p>';
+            return;
+        }
+        container.innerHTML = data.map(r => `
+            <div class="review-item">
+                <p>${r.review}</p>
+                <small>${new Date(r.date).toLocaleDateString('en-IN', { year:'numeric', month:'long', day:'numeric' })}</small>
+            </div>
+        `).join('');
+    } catch (e) {
+        console.error('Could not load reviews:', e);
+    }
+}
+
+// Reviews — submit
+document.getElementById('reviewForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const text = document.getElementById('reviewText').value.trim();
+    if (!text) return;
+    try {
+        await fetch('/add-review', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ review: text })
+        });
+        document.getElementById('reviewText').value = '';
+        loadReviews();
+    } catch (err) {
+        console.error('Submit error:', err);
     }
 });
 
-// Ensure all policy links call openModal and prevent default
+// Modals
+function openModal(type) {
+    const m = document.getElementById(type + 'Modal');
+    if (m) { m.classList.add('active'); document.body.style.overflow = 'hidden'; }
+}
+function closeModal(event, type) {
+    const m = document.getElementById(type + 'Modal');
+    if (!m) return;
+    if (event && !event.target.classList.contains('modal-overlay') && !event.target.closest('.modal-close')) return;
+    m.classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        ['privacy','refund','terms'].forEach(t => {
+            const m = document.getElementById(t + 'Modal');
+            if (m && m.classList.contains('active')) { m.classList.remove('active'); document.body.style.overflow = ''; }
+        });
+    }
+});
 document.querySelectorAll('.footer-links a').forEach(link => {
-    link.addEventListener('click', function (e) {
+    link.addEventListener('click', function(e) {
         e.preventDefault();
         const text = this.innerText.toLowerCase();
         if (text.includes('privacy')) openModal('privacy');
@@ -88,49 +118,6 @@ document.querySelectorAll('.footer-links a').forEach(link => {
         else if (text.includes('terms')) openModal('terms');
     });
 });
-const API_URL = "https://pixie-photobooth.onrender.com";
 
-// Load Reviews
-async function loadReviews() {
-    const response = await fetch(`${API_URL}/reviews`);
-    const reviews = await response.json();
-
-    const container = document.getElementById("reviewsContainer");
-    container.innerHTML = "";
-
-    reviews.forEach(r => {
-        const div = document.createElement("div");
-        div.classList.add("review-item");
-
-        div.innerHTML = `
-            <p style="color: var(--text); margin-bottom: 0.5rem;">
-                ${r.review}
-            </p>
-            <small style="color: var(--text-light);">
-                ${new Date(r.date).toLocaleDateString()}
-            </small>
-        `;
-
-        container.appendChild(div);
-    });
-}
-
-// Submit Review
-document.getElementById("reviewForm").addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    const reviewText = document.getElementById("reviewText").value;
-
-    await fetch(`${API_URL}/add-review`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ review: reviewText })
-    });
-
-    document.getElementById("reviewText").value = "";
-    loadReviews();
-});
-
+// Init
 loadReviews();
-
-

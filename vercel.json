@@ -5,14 +5,19 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["*.html", "*.css", "*.js", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.svg", "*.json"]
+        "includeFiles": [
+          "index.html",
+          "style.css",
+          "style-new.css",
+          "script.js",
+          "*.jpeg",
+          "*.jpg",
+          "*.png"
+        ]
       }
     }
   ],
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "server.js"
-    }
+    { "src": "/(.*)", "dest": "server.js" }
   ]
 }

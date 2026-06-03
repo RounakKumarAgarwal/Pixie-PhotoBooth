@@ -31,28 +31,12 @@ if (!process.env.VERCEL) {
 
 // IMPORTANT: Serve static files with proper MIME types and cache headers
 app.use(express.static(staticPath, {
-  maxAge: '1d', // Cache static files for 1 day
-  setHeaders: (res, filePath, stat) => {
-    // Set proper MIME types and caching headers
-    if (filePath.endsWith('.css')) {
-      res.set('Content-Type', 'text/css; charset=utf-8');
-      res.set('Cache-Control', 'public, max-age=86400');
-    } else if (filePath.endsWith('.png')) {
-      res.set('Content-Type', 'image/png');
-      res.set('Cache-Control', 'public, max-age=86400');
-    } else if (filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) {
-      res.set('Content-Type', 'image/jpeg');
-      res.set('Cache-Control', 'public, max-age=86400');
-    } else if (filePath.endsWith('.gif')) {
-      res.set('Content-Type', 'image/gif');
-      res.set('Cache-Control', 'public, max-age=86400');
-    } else if (filePath.endsWith('.svg')) {
-      res.set('Content-Type', 'image/svg+xml');
-      res.set('Cache-Control', 'public, max-age=86400');
-    } else if (filePath.endsWith('.js')) {
-      res.set('Content-Type', 'application/javascript');
-      res.set('Cache-Control', 'public, max-age=259200'); // 3 days
-    }
+  etag: false,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.css')) res.set('Content-Type', 'text/css; charset=utf-8');
+    else if (filePath.endsWith('.js'))  res.set('Content-Type', 'application/javascript');
+    // No caching — always serve fresh files
+    res.set('Cache-Control', 'no-store');
   }
 }));
 
@@ -63,13 +47,23 @@ if (process.env.MONGO_URI) {
     .catch(err => console.error("[ERROR] MongoDB connection failed:", err));
 }
 
-// Define schema and model
+// ── Schemas ───────────────────────────────────────────────────────
 const reviewSchema = new mongoose.Schema({
   review: String,
   date: { type: Date, default: Date.now }
 });
-
 const Review = mongoose.model("Review", reviewSchema);
+
+const bookingSchema = new mongoose.Schema({
+  name:      String,
+  phone:     String,
+  event:     String,
+  city:      String,
+  date:      String,
+  message:   String,
+  createdAt: { type: Date, default: Date.now }
+});
+const Booking = mongoose.model("Booking", bookingSchema);
 
 // ============== API ROUTES (must come BEFORE catch-all) ==============
 
@@ -93,6 +87,16 @@ app.post("/add-review", async (req, res) => {
   } catch (err) {
     console.log("Add review error:", err);
     res.status(500).json({ error: "Failed to add review" });
+  }
+});
+
+app.post("/add-booking", async (req, res) => {
+  try {
+    const booking = await Booking.create(req.body);
+    res.json({ message: "Booking received!", booking });
+  } catch (err) {
+    console.error("Booking error:", err);
+    res.status(500).json({ error: "Failed to save booking" });
   }
 });
 

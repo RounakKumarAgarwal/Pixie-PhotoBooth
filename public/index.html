@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixie Photobooth – capture the magic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="nav-logo" style="display: flex; align-items: center;"><img src="assets/pixie3-removebg-preview.png" alt=""
+                class="nav-logo-img"></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why">Why Pixie</a></li>
+            <li><a href="#locations">Locations</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <!-- <img src="pixie1.jpeg" alt="Pixie Photobooth Logo" class="logo-img"> -->
+            <p class="tagline">Capture the Magic</p>
+            <p class="subtitle">The perfect addition to any occasion. From weddings to corporate events, birthdays to
+                celebrations - we bring the fun to you!</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">💍</div>
+                <h3 class="service-title">Weddings</h3>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🏢</div>
+                <h3 class="service-title">Corporate Events</h3>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🎓</div>
+                <h3 class="service-title">College Fests</h3>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🚀</div>
+                <h3 class="service-title">Brand Activations</h3>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🖼️</div>
+                <h3 class="service-title">Exhibitions</h3>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🛍️</div>
+                <h3 class="service-title">Mall Promotions</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Pixie Section -->
+    <section class="why-choose" id="why">
+        <h2 class="section-title">Why Choose Pixie?</h2>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">✨</div>
+                <h3 class="feature-title">Cherish Moments</h3>
+                <p class="feature-description">Create lasting memories with high-quality instant prints that your guests
+                    will treasure forever.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎉</div>
+                <h3 class="feature-title">Effortless Fun</h3>
+                <p class="feature-description">Easy setup, professional operation, and unlimited entertainment for all
+                    ages at your event.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">💫</div>
+                <h3 class="feature-title">Express Freely</h3>
+                <p class="feature-description">Props, filters, and customizable templates let your guests express their
+                    unique personalities.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Instant Joy</h3>
+                <p class="feature-description">High-quality prints delivered in seconds, creating immediate excitement
+                    and shareable moments.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📸</div>
+                <h3 class="feature-title">Beautiful Backdrops</h3>
+                <p class="feature-description">Choose from a wide variety of stunning, high-quality backdrops to
+                    perfectly match your event's theme.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Custom Branding</h3>
+                <p class="feature-description">Personalize your photo overlays with your event name, brand logo, or
+                    custom messages easily.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations" id="locations">
+        <h2 class="section-title">We Serve Across India</h2>
+        <div class="locations-grid">
+            <div class="location-card fade-in">
+                <div class="location-name">Bangalore</div>
+                <div class="location-status">✓ Available Now</div>
+            </div>
+            <div class="location-card fade-in">
+                <div class="location-name">Pune</div>
+                <div class="location-status">✓ Available Now</div>
+            </div>
+            <div class="location-card fade-in">
+                <div class="location-name">Kolkata</div>
+                <div class="location-status">✓ Available Now</div>
+            </div>
+            <div class="location-card fade-in">
+                <div class="location-name">Siliguri</div>
+                <div class="location-status">✓ Available Now</div>
+            </div>
+            <div class="location-card fade-in">
+                <div class="location-name">Mumbai</div>
+                <div class="location-status">✓ Available Now</div>
+            </div>
+            <div class="location-card fade-in">
+                <div class="location-name">Your City</div>
+                <div class="location-status">Contact Us</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">Share Your Experience</h2>
+
+        <!-- Review Form -->
+        <div class="review-form">
+            <form id="reviewForm">
+                <textarea id="reviewText" placeholder="Write your review here..." required>
+            </textarea>
+
+                <button type="submit" class="submit-review">
+                    Submit Review
+                </button>
+            </form>
+        </div>
+
+        <!-- Reviews Display -->
+        <div class="reviews-display">
+            <h3 class="section-title" style="font-size: 2rem;">
+                What Our Customers Say
+            </h3>
+
+            <div id="reviewsContainer">
+                <!-- Reviews will load here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with links to modals -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2 style="font-family: 'Righteous', cursive; font-size: 2.5rem; margin-bottom: 1rem;">Get In Touch</h2>
+            <div class="contact-grid">
+                <a href="https://wa.me/919749765735" target="_blank" rel="noopener" class="contact-item">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="white" width="30" height="30">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                        </svg></div>
+                    <span style="font-size: 1.1rem; font-weight: 600;">+91-9749765735</span>
+                </a>
+                <a href="mailto:pixie.lifephotobooth@gmail.com" class="contact-item">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="white" width="30" height="30">
+                            <path
+                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg></div>
+                    <span style="font-size: 1.1rem; font-weight: 600;">pixie.lifephotobooth</span>
+                </a>
+                <a href="https://instagram.com/pixie_photobooth" target="_blank" rel="noopener" class="contact-item">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="white" width="30" height="30">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg></div>
+                    <span style="font-size: 1.1rem; font-weight: 600;">@pixie_photobooth</span>
+                </a>
+                <a href="https://www.linkedin.com/company/pixie-zone/" target="_blank" rel="noopener"
+                    class="contact-item">
+                    <div class="social-icon"><svg viewBox="0 0 24 24" fill="white" width="30" height="30">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg></div>
+                    <span style="font-size: 1.1rem; font-weight: 600;">Pixie LinkedIn</span>
+                </a>
+            </div>
+            <div class="footer-links">
+                <a href="#" onclick="openModal('privacy')">Privacy Policy</a>
+                <span style="color: var(--accent);">|</span>
+                <a href="#" onclick="openModal('refund')">Refund Policy</a>
+                <span style="color: var(--accent);">|</span>
+                <a href="#" onclick="openModal('terms')">Terms & Conditions</a>
+            </div>
+            <p class="copyright">© 2024 Pixie Photobooth. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal-overlay" id="privacyModal" onclick="closeModal(event, 'privacy')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal(event, 'privacy')">✕</button>
+            <h2>Privacy Policy</h2>
+            <p><strong>What Do We Do With Your Information?</strong><br>When you browse our website, we automatically
+                receive your computer’s internet protocol (IP) address, which helps us gather information about your
+                browser and operating system. If applicable, we may send you emails about our website, new products, and
+                other updates with your permission.</p>
+            <p><strong>Security</strong><br>To protect your personal information, we take reasonable precautions and
+                follow industry best practices to ensure it is not inappropriately lost, misused, accessed, disclosed,
+                altered, or destroyed.</p>
+            <p><strong>Links</strong><br>Our website may contain links that direct you away from our site. We are not
+                responsible for the privacy practices of other sites and encourage you to read their privacy policies.
+            </p>
+            <p><strong>Disclosure</strong><br>Pixie uses Razorpay for payment processing. Neither we nor Razorpay store
+                your card or UPI data on their servers. Data is encrypted in compliance with the Payment Card Industry
+                Data Security Standard (PCI-DSS) during payment processing. Your transaction data is used only as long
+                as necessary to complete your purchase and is not saved thereafter. For more details, please refer to
+                Razorpay’s terms and conditions at Razorpay’s website.</p>
+            <p><strong>Third-Party Services</strong><br>Third-party providers collect, use, and disclose your
+                information only to the extent necessary for them to perform services for us. Certain third-party
+                providers, such as payment gateways, have their own privacy policies regarding your information. We
+                recommend that you review their privacy policies to understand how your personal information will be
+                handled.</p>
+            <p><strong>Consent</strong><br>When you provide personal information for completing a transaction, verifying
+                your UPI transaction, placing an order, or returning an item, you consent to our collecting and using it
+                for that purpose. If we request personal information for a secondary reason (e.g., marketing), we will
+                ask for your explicit consent or provide an option to decline.</p>
+            <p><strong>Age of Consent</strong><br>By using this site, you confirm that you are of the age of majority in
+                your state or province of residence or that you are the age of majority and have given consent for your
+                minor dependents to use this site.</p>
+            <p><strong>Changes to This Privacy Policy</strong><br>We reserve the right to modify this Privacy Policy at
+                any time, so please review it frequently. Changes will take effect immediately upon posting on our
+                website. If there are significant changes, we will notify you so you are aware of what information we
+                collect, how we use it, and under what circumstances it may be disclosed.</p>
+            <p><strong>Questions and Contact Information</strong><br>To access, correct, amend, or delete personal
+                information we have about you, or for more information, contact our Privacy Compliance Officer at <a
+                    href="mailto:pixie.lifephotobooth@gmail.com">pixie.lifephotobooth@gmail.com</a> or by mail at Flat
+                No. 103, Building No. 46/1, Behind Lakshmi Theatre, Taverekare, Bengaluru, Karnataka, India - 560029.
+            </p>
+            <p><strong>Cookies</strong><br>We use cookies to maintain your session on our site. Cookies are not used to
+                identify you personally on other websites.</p>
+        </div>
+    </div>
+
+    <!-- Refund Policy Modal -->
+    <div class="modal-overlay" id="refundModal" onclick="closeModal(event, 'refund')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal(event, 'refund')">✕</button>
+            <h2>Refund Policy</h2>
+            <p><strong>Terms of Return and Refund</strong><br>The return and refund request must be raised by the
+                customer within 2 days from the date of using the Pixie photobooth and receiving printed photos.</p>
+            <p><strong>Reason for Return and Refund</strong><br>Refunds or returns will be considered if the printed
+                photos from the Pixie photobooth are damaged or of poor quality.</p>
+            <p><strong>Process for Return and Refund</strong><br>The customer is required to contact Pixie by sending an
+                email to <a href="mailto:pixie.lifephotobooth@gmail.com">pixie.lifephotobooth@gmail.com</a> or by
+                reaching out through WhatsApp at <a href="https://wa.me/919749765735"
+                    target="_blank">+91-9749765735</a>. The customer must provide digital photos clearly showing the
+                damage or issues with the printed 4x6 photos.</p>
+            <p><strong>Process of Refund</strong><br>Pixie will review the case and assess the validity of the request.
+                If approved, the refund will be processed within 3-5 working days from the date the refund request is
+                raised by the customer.</p>
+            <p>Contact us at <a href="mailto:pixie.lifephotobooth@gmail.com">pixie.lifephotobooth@gmail.com</a> for any
+                return and refund inquiries.</p>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal-overlay" id="termsModal" onclick="closeModal(event, 'terms')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal(event, 'terms')">✕</button>
+            <h2>Terms & Conditions</h2>
+            <p><strong>Service Warranty</strong><br>Our service will be uninterrupted or error-free. You agree that your
+                use of the service is at your own risk. All products and services are provided "as is" without any
+                warranty. Pixie and its affiliates shall not be liable for any direct, indirect, incidental, or
+                consequential damages related to your use of our services.</p>
+            <p><strong>User Comments, Feedback, and Other Submissions</strong><br>If you submit ideas, suggestions, or
+                other content (collectively, "comments"), you agree that Pixie may use them without restriction. You
+                agree that your comments will not violate any right of any third party, and you are responsible for any
+                content you post.</p>
+            <p><strong>General Provisions</strong><br>These Terms constitute the entire agreement between you and Pixie
+                regarding your use of the Platform. Pixie and the User are independent parties, and these Terms do not
+                create any agency, partnership, or joint venture. If any provision is deemed invalid, the remaining
+                provisions shall remain in effect. Pixie may assign its rights under these Terms to any affiliate or
+                third party. The Terms shall be governed by the laws of India, and any disputes will be resolved in the
+                courts of Bengaluru, Karnataka, India.</p>
+            <p>For questions regarding terms, contact us at <a
+                    href="mailto:pixie.lifephotobooth@gmail.com">pixie.lifephotobooth@gmail.com</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="server.js"></script>
+</body>
+
+</html>
