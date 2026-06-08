@@ -303,98 +303,18 @@ img { max-width: 100%; display: block; }
     font-size: 1.05rem;
     margin-bottom: 2.5rem;
 }
-.booking-form {
+.tally-wrapper {
     max-width: 700px;
     margin: 0 auto;
     background: rgba(255,255,255,0.12);
     border: 1.5px solid rgba(255,255,255,0.25);
     border-radius: 20px;
-    padding: 2.5rem;
+    padding: 2rem 2.5rem;
     backdrop-filter: blur(10px);
 }
-.booking-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
-    margin-bottom: 1.2rem;
-}
-.booking-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-.booking-field.full {
-    margin-bottom: 1.2rem;
-}
-.booking-field label {
-    color: rgba(255,255,255,0.9);
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-.booking-field input,
-.booking-field select,
-.booking-field textarea {
-    padding: 0.85rem 1rem;
-    border: 1.5px solid rgba(255,255,255,0.3);
-    border-radius: 10px;
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.95rem;
-    transition: border-color 0.25s, background 0.25s;
-    outline: none;
-}
-.booking-field input::placeholder,
-.booking-field textarea::placeholder {
-    color: rgba(255,255,255,0.5);
-}
-.booking-field select option {
-    background: var(--red-dark);
-    color: #fff;
-}
-.booking-field input:focus,
-.booking-field select:focus,
-.booking-field textarea:focus {
-    border-color: #fff;
-    background: rgba(255,255,255,0.22);
-}
-.booking-field textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-.booking-btn {
+.tally-wrapper iframe {
     display: block;
-    width: 100%;
-    padding: 1.1rem;
-    background: #fff;
-    color: var(--red);
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 800;
     border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-}
-.booking-btn:hover {
-    background: #f5f5f5;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-}
-.booking-status {
-    text-align: center;
-    margin-top: 0.75rem;
-    font-size: 0.95rem;
-    min-height: 1.2rem;
-    color: #fff;
-}
-@media (max-width: 600px) {
-    .booking-row { grid-template-columns: 1fr; }
-    .booking-form { padding: 1.5rem; }
 }
 
 /* ── Footer ─────────────────────────────────────────────────────── */

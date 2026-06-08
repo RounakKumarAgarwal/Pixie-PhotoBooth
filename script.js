@@ -26,29 +26,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Booking form
-document.getElementById('bookingForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const statusEl = document.getElementById('bookingStatus');
-    const btn = this.querySelector('.booking-btn');
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-    try {
-        const res = await fetch('/add-booking', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Object.fromEntries(new FormData(this)))
-        });
-        statusEl.textContent = '✅ Thank you! We\'ll get back to you within 24 hours.';
-        this.reset();
-    } catch {
-        statusEl.textContent = '❌ Something went wrong. Please reach us on WhatsApp.';
-    } finally {
-        btn.textContent = 'Send Enquiry ✨';
-        btn.disabled = false;
-    }
-    setTimeout(() => { statusEl.textContent = ''; }, 6000);
-});
+// Booking form handled by Tally embed
 
 
 // Modals
@@ -81,5 +59,3 @@ document.querySelectorAll('.footer-links a').forEach(link => {
     });
 });
 
-// Init
-loadReviews();
